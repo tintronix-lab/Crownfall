@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks the site's 21 pages: in step, linked, light enough. Standard library only.
+"""Checks the site's 30 pages: in step, linked, light enough. Standard library only.
 
     python3 .github/scripts/check_site.py
 
@@ -13,7 +13,7 @@ from urllib.parse import urlsplit, unquote
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 BASE = "https://tintronix-lab.github.io/Crownfall/"
-LANGS = ["en", "de", "fr", "es", "pt-BR", "it", "sv"]  # en is the root folder
+LANGS = ["en", "de", "fr", "es", "pt-BR", "it", "sv", "ja", "ko", "zh-Hans"]  # en is the root folder
 PAGES = ["index.html", "support.html", "privacy.html"]
 WEIGHT_LIMIT = 3_000_000
 
@@ -182,13 +182,13 @@ def main():
         if canon != [page_url(lang, page)]:
             problems.append("%s: canonical link is %r, expected %r" % (rel, canon, page_url(lang, page)))
 
-        # the same 8 hreflang links on every page
+        # the same 11 hreflang links on every page
         alts = sorted((a.get("hreflang"), a.get("href")) for t, a, _ in els if t == "link" and a.get("rel") == "alternate")
         want = sorted([(l, page_url(l, page)) for l in LANGS] + [("x-default", page_url("en", page))])
         if alts != want:
-            problems.append("%s: hreflang links differ from the expected 8: %r" % (rel, sorted(set(alts) ^ set(want))))
+            problems.append("%s: hreflang links differ from the expected %d: %r" % (rel, len(want), sorted(set(alts) ^ set(want))))
 
-        # the 7-language row
+        # the language row, every language in order
         row, in_row = [], False
         depth = 0
         for t, a, _ in els:

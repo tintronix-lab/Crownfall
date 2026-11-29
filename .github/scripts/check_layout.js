@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Opens all 21 pages in headless Chromium at 320, 768 and 1440 px and checks that none
+// Opens all 30 pages in headless Chromium at 320, 768 and 1440 px and checks that none
 // scrolls sideways and that every picture loads once scrolled into view; then checks
-// that the 7 index pages are visible and still with reduced motion, and without
+// that the 10 index pages are visible and still with reduced motion, and without
 // scroll-driven animations.
 //
 //   node .github/scripts/check_layout.js
@@ -12,7 +12,7 @@ const fs = require('fs');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const LANGS = ['en', 'de', 'fr', 'es', 'pt-BR', 'it', 'sv'];
+const LANGS = ['en', 'de', 'fr', 'es', 'pt-BR', 'it', 'sv', 'ja', 'ko', 'zh-Hans'];
 const PAGES = ['index.html', 'support.html', 'privacy.html'];
 const WIDTHS = [320, 768, 1440];
 
